@@ -13,6 +13,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Pike 85 Start Side</title>
         <meta content="Pike 85 danske fiske forening med speciale i gedde, torsk, aborre laks, sandart" name="title" />
         <meta content="Pike 85 dansk lystfiskeri forening med speciale i gedde, torsk, aborre laks, sandart" name="Description" />
@@ -79,11 +80,16 @@
                                             <uc1:Login ID="Login1" runat="server" />
                                         </td>
                                     </tr>
+                                    <tr id="MenuRow">
+                                        <td colspan="3">
+                                            <uc1:HovedMenu ID="UC_HovedMenu" runat="server" />
+                                        </td>
+                                    </tr>
                                     <tr>
                                         <td style="width: 1024px; background-color: #758dc7; height: 2" colspan="3" />                                    
                                     </tr>
                                     <tr>
-                                        <td class="indhold" style="border-right-style: solid; border-right-color: #758dc7; border-right-width: thin; width: 900px; height: 100%" valign="top" rowspan="2" colspan="2">
+                                        <td class="indhold" style="border-right-style: solid; border-right-color: #758dc7; border-right-width: thin; width: 900px; height: 100%" valign="top" rowspan="2" colspan="3">
                                             <asp:ContentPlaceHolder ID="Pike85Body" runat="server" />
                                         </td>
                                         <td style="width: 124; vertical-align: top">
@@ -91,7 +97,6 @@
                                                 <asp:Image ID="Image_Flag" runat="server" ImageUrl="~/Billeder/dannebrog.jpg" Visible="False" />&nbsp;
                                                 <asp:Label ID="Label_Foedselar" runat="server" Font-Bold="True" Font-Size="Small" ForeColor="Red" />&nbsp;
                                             </p>
-                                            <uc1:HovedMenu ID="UC_HovedMenu" runat="server" />
                                             <uc1:Calendar ID="Calendar1" runat="server" />
                                         </td>
                                     </tr>

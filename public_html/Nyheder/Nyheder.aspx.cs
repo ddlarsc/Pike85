@@ -32,6 +32,38 @@ namespace Pike85
             }
         }
 
+        private const int SideStr = 25;
+
+        private int Side
+        {
+            get
+            {
+                int side;
+                return int.TryParse(Request.QueryString["side"], out side) && side > 0 ? side : 1;
+            }
+        }
+
+        private string Pager()
+        {
+            int antal;
+            using (var conn = new MySqlConnection(Application["MySQLConnString"].ToString()))
+            {
+                conn.Open();
+                var sql = User.Identity.IsAuthenticated ? "SELECT COUNT(*) FROM nyheder" : "SELECT COUNT(*) FROM nyheder WHERE Offentlig='1'";
+                antal = Convert.ToInt32(new MySqlCommand(sql, conn).ExecuteScalar());
+            }
+
+            var sider = (antal + SideStr - 1) / SideStr;
+            if (sider <= 1) { return string.Empty; }
+
+            var html = "<P style='text-align:center'>Side: ";
+            for (var i = 1; i <= sider; i++)
+            {
+                html += i == Side ? "<B>" + i + "</B> " : "<A HREF='Nyheder.aspx?side=" + i + "'>" + i + "</A> ";
+            }
+            return html + "</P>";
+        }
+
         private void HentNyheder()
         {
             MySqlDataReader reader = null;
@@ -41,12 +73,15 @@ namespace Pike85
                 this.connection.Open();
                 if (User.Identity.IsAuthenticated)
                 {
-                    this.command = new MySqlCommand("SELECT * FROM nyheder ORDER BY Dato DESC LIMIT 0, 25", connection);
+                    this.command = new MySqlCommand("SELECT * FROM nyheder ORDER BY Dato DESC LIMIT " + ((Side - 1) * SideStr) + ", " + SideStr, connection);
                 }
                 else
                 {
-                    this.command = new MySqlCommand("SELECT * FROM nyheder WHERE Offentlig='1' ORDER BY Dato DESC LIMIT 0, 25", connection);
+                    this.command = new MySqlCommand("SELECT * FROM nyheder WHERE Offentlig='1' ORDER BY Dato DESC LIMIT " + ((Side - 1) * SideStr) + ", " + SideStr, connection);
                 }
+
+                var pager = Pager();
+                nyheder.InnerHtml += pager;
 
                 reader = this.command.ExecuteReader(CommandBehavior.CloseConnection);
 
@@ -96,6 +131,7 @@ namespace Pike85
                         while (reader.Read() == true);
                     }
                 }
+                nyheder.InnerHtml += pager;
             }
             finally
             {

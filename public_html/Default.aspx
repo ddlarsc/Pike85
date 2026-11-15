@@ -15,16 +15,13 @@
 <%@ Reference Control="~/UserControls/UcDefaultGalleri.ascx" %>
 
 <asp:Content ContentPlaceHolderID="Pike85Body" ID="Content1" Runat="Server">
-    <table style="width: 100%; table-layout: auto">
+    <table class="forside" style="width: 100%; table-layout: auto">
         <tr>
-            <td style="border-right: #758dc7 thin solid; width: 33.33%; vertical-align: top" rowspan="2">
+            <td style="border-right: #758dc7 thin solid; width: 50%; min-width: 20%; vertical-align: top" rowspan="2">
                 <asp:PlaceHolder id="phPokalOversigt" runat="server" EnableViewState="True" ViewStateMode="Enabled"/>
                 <asp:PlaceHolder id="phFangster" runat="server" EnableViewState="True" ViewStateMode="Enabled"/>
             </td>
-            <td style="width: 33.33%; text-align: center; vertical-align: top;" rowspan="2">
-                <asp:PlaceHolder ID="phBlogger" runat="server" />
-            </td>
-            <td style="border-left: #758dc7 thin solid; width: 33.33%; text-align: center; vertical-align: top;" rowspan="2">
+            <td style="border-left: #758dc7 thin solid; width: 50%; min-width: max(20%, 140px); text-align: center; vertical-align: top;" rowspan="2">
                 <asp:PlaceHolder ID="phGalleri" runat="server" />
             </td>
         </tr>
